@@ -13,6 +13,8 @@ def validate_task_title(title):
     return True
 
 
+
+
 def validate_task_description(description):
     """
     Validate task description.
@@ -20,9 +22,12 @@ def validate_task_description(description):
 
     if len(description.strip()) == 0:
         raise ValueError("Task description cannot be empty.")
+    
     if len(description) > 500:
         raise ValueError("Description cannot exceed 500 characters.")
     return True
+
+
 
 
 def validate_due_date(due_date):
