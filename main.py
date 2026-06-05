@@ -51,7 +51,7 @@ def main():
             if len(pending) == 0:
                 print("No pending tasks found.")
             else:
-                for i, task in enumerate(pending):
+                for i, task in enumerate(pending, start=1):
                     print(
                         f"{i}. {task['title']} - Due: {task['due_date']} - Description: {task['description']}"
                     )
@@ -59,8 +59,7 @@ def main():
 
 # choice 4
         elif choice == "4":
-            progress = calculate_progress(tasks)
-            print(f"Progress: {progress:.2f}%")
+            calculate_progress(tasks)
 
 
 # choice 5

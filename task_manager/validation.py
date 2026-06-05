@@ -9,7 +9,7 @@ def validate_task_title(title):
     """
 
     if len(title.strip()) == 0:
-        raise ValueError(" Task title cannot be empty.")
+        raise ValueError("Task title cannot be empty.")
     return True
 
 
