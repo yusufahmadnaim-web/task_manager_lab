@@ -34,9 +34,6 @@ def validate_due_date(due_date):
     """
     Validate due date format (YYYY-MM-DD).
     """
-    if len(due_date.strip()) == 0:
-        raise ValueError("Due date cannot be empty.")
-
     try:
         datetime.strptime(due_date, "%Y-%m-%d")
         return True

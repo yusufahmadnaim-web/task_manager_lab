@@ -6,9 +6,8 @@ from task_manager.validation import (
     validate_due_date
 )
 
-tasks = []
 
-def add_task(title, description, due_date):
+def add_task(tasks, title, description, due_date):
     validate_task_title(title)
     validate_task_description(description)
     validate_due_date(due_date)
@@ -23,25 +22,25 @@ def add_task(title, description, due_date):
     tasks.append(task)
 
     print("Task added successfully")
-    return"Task added successfully"
 
 
 
 
-def mark_task_as_complete(index):
+def mark_task_as_complete(tasks, index):
     """
     Mark task as complete.
     """
-    if 0 <= index < len(tasks):
-        tasks[index]["completed"] = True
-        print("Task marked as complete.")
-        return "Task marked as complete."
-    else:
-        return "Invalid task index."
+    if index < 0 or index >= len(tasks):
+        print("Invalid task index.")
+        return
+
+    tasks[index]["completed"] = True
+
+    print("Task marked as complete.")
 
 
 
-def view_pending_tasks():
+def view_pending_tasks(tasks):
     """
     View all pending tasks.
     """
@@ -57,13 +56,14 @@ def view_pending_tasks():
     return pending_tasks
 
 
-def calculate_progress():
+def calculate_progress(tasks):
     """
     Calculate and display task progress.
     """
 
     if len(tasks) == 0:
-        return 0
+        print(0.0)
+        return 
 
     completed = 0
 
@@ -74,4 +74,5 @@ def calculate_progress():
 
     progress = (completed / len(tasks)) * 100
 
+    print(f"Progress: {progress:.2f}%")
     return progress

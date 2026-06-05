@@ -8,6 +8,8 @@ from task_manager.task_utils import (
     calculate_progress,
 )
 
+tasks = []  # Global list to store tasks
+
 
 def main():
     while True:
@@ -27,7 +29,7 @@ def main():
                 description = input("Enter task description: ")
                 due_date = input("Enter due date (YYYY-MM-DD): ")
 
-                add_task(title, description, due_date)
+                add_task(tasks, title, description, due_date)
             except ValueError as e:
                 print(e)
 
@@ -36,7 +38,7 @@ def main():
         elif choice == "2":
             try:
                 index = int(input("Enter task index: ")) 
-                print(mark_task_as_complete(index))
+                mark_task_as_complete(tasks, index)
             except ValueError:
                 print("Please enter a valid task index.")
 
@@ -44,7 +46,7 @@ def main():
 # choice 3
         elif choice == "3":
             # view_pending_tasks prints pending tasks
-            pending = view_pending_tasks()
+            pending = view_pending_tasks(tasks)
 
             if len(pending) == 0:
                 print("No pending tasks found.")
@@ -57,7 +59,7 @@ def main():
 
 # choice 4
         elif choice == "4":
-            progress = calculate_progress()
+            progress = calculate_progress(tasks)
             print(f"Progress: {progress:.2f}%")
 
 
